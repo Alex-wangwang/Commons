@@ -28,6 +28,7 @@ import org.fossify.commons.extensions.getProperTextColor
 import org.fossify.commons.extensions.getThemeId
 import org.fossify.commons.extensions.isDynamicTheme
 import org.fossify.commons.extensions.isFontFile
+import org.fossify.commons.extensions.isPersonalGallery
 import org.fossify.commons.extensions.hasThankYouUnlock
 import org.fossify.commons.extensions.isThankYouFontsSupported
 import org.fossify.commons.extensions.isSystemInDarkMode
@@ -757,7 +758,7 @@ class CustomizationActivity : BaseSimpleActivity() {
     }
 
     private fun pickPrimaryColor() {
-        if (!packageName.startsWith("org.fossify.", true) && baseConfig.appRunCount > 50) {
+        if (!packageName.startsWith("org.fossify.", true) && !isPersonalGallery && baseConfig.appRunCount > 50) {
             finish()
             return
         }

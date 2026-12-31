@@ -15,6 +15,7 @@ import org.fossify.commons.extensions.checkAppIconColor
 import org.fossify.commons.extensions.getAppIconColors
 import org.fossify.commons.extensions.getInternalStoragePath
 import org.fossify.commons.extensions.isAppInstalledOnSDCard
+import org.fossify.commons.extensions.isPersonalGallery
 import org.fossify.commons.extensions.random
 import org.fossify.commons.extensions.showAutomaticSupportPromptIfEligible
 import org.fossify.commons.extensions.toggleAppIconColor
@@ -85,7 +86,7 @@ const val FAKE_VERSION_APP_LABEL =
 fun Context.fakeVersionCheck(
     showConfirmationDialog: () -> Unit
 ) {
-    if (!packageName.startsWith("org.fossify.", true)) {
+    if (!packageName.startsWith("org.fossify.", true) && !isPersonalGallery) {
         if ((0..50).random() == 10 || baseConfig.appRunCount % 100 == 0) {
             showConfirmationDialog()
         }

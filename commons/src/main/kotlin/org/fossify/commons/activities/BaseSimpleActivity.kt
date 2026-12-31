@@ -78,6 +78,7 @@ import org.fossify.commons.extensions.isAccessibleWithSAFSdk30
 import org.fossify.commons.extensions.isAppInstalledOnSDCard
 import org.fossify.commons.extensions.isPathOnOTG
 import org.fossify.commons.extensions.isPathOnSD
+import org.fossify.commons.extensions.isPersonalGallery
 import org.fossify.commons.extensions.isRecycleBinPath
 import org.fossify.commons.extensions.isRestrictedSAFOnlyRoot
 import org.fossify.commons.extensions.isShowingAndroidSAFDialog
@@ -195,7 +196,7 @@ abstract class BaseSimpleActivity : EdgeToEdgeActivity() {
         WindowCompat.enableEdgeToEdge(window)
         registerBackPressedCallback()
 
-        if (!packageName.startsWith("org.fossify.", true)) {
+        if (!packageName.startsWith("org.fossify.", true) && !isPersonalGallery) {
             if ((0..50).random() == 10 || baseConfig.appRunCount % 100 == 0) {
                 showModdedAppWarning()
             }
@@ -649,7 +650,7 @@ abstract class BaseSimpleActivity : EdgeToEdgeActivity() {
     }
 
     fun startCustomizationActivity() {
-        if (!packageName.contains("yfissof".reversed(), true)) {
+        if (!packageName.contains("yfissof".reversed(), true) && !isPersonalGallery) {
             if (baseConfig.appRunCount > 100) {
                 showModdedAppWarning()
                 return
